@@ -1,0 +1,72 @@
+{
+  "name": "Relay Distributed",
+  "purpose": "Model retries and quarantine decisions for background processing pipelines.",
+  "rule": "Enter attempt counts and elapsed seconds since the last attempt. The policy caps retries at five attempts.",
+  "fields": {
+    "id": "[A-Za-z][A-Za-z0-9_-]{0,39}",
+    "state": [
+      "done",
+      "invalid",
+      "transient"
+    ],
+    "attempts": 30,
+    "elapsed": 86400
+  },
+  "sample": [
+    {
+      "id": "Ingest",
+      "state": "transient",
+      "attempts": 2,
+      "elapsed": 1
+    },
+    {
+      "id": "Classify",
+      "state": "done",
+      "attempts": 1,
+      "elapsed": 2
+    },
+    {
+      "id": "Export",
+      "state": "invalid",
+      "attempts": 0,
+      "elapsed": 2
+    },
+    {
+      "id": "Index",
+      "state": "transient",
+      "attempts": 3,
+      "elapsed": 2
+    },
+    {
+      "id": "Sync",
+      "state": "transient",
+      "attempts": 5,
+      "elapsed": 60
+    }
+  ],
+  "limit": 5,
+  "baseline": 2,
+  "change": {
+    "attempts": 5
+  },
+  "alternative": 1,
+  "features": [
+    "Models retry delays, attempt limits and quarantine decisions for background tasks.",
+    "Replays JSON scenarios with a Java HTTP client and SHA-256 request keys."
+  ],
+  "question": "How would you prevent synchronized retries?",
+  "answer": "The simulator uses deterministic delays so each run is reproducible. A deployed worker could add random jitter and persist its next eligible time.",
+  "topics": [
+    "automation",
+    "reliability",
+    "job-queue"
+  ],
+  "kind": "automation",
+  "stack": [
+    "Python",
+    "SQLite",
+    "JavaScript",
+    "Docker",
+    "Java"
+  ]
+}

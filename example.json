@@ -1,0 +1,32 @@
+[
+  {
+    "id": "Ingest",
+    "state": "transient",
+    "attempts": 2,
+    "elapsed": 1
+  },
+  {
+    "id": "Classify",
+    "state": "done",
+    "attempts": 1,
+    "elapsed": 2
+  },
+  {
+    "id": "Export",
+    "state": "invalid",
+    "attempts": 0,
+    "elapsed": 2
+  },
+  {
+    "id": "Index",
+    "state": "transient",
+    "attempts": 3,
+    "elapsed": 2
+  },
+  {
+    "id": "Sync",
+    "state": "transient",
+    "attempts": 5,
+    "elapsed": 60
+  }
+]

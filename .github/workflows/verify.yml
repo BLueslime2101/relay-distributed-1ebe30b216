@@ -1,0 +1,19 @@
+name: Verify and build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B checks.py
+      - run: node --check dashboard.js
+      - run: docker build -t scenario-lab .
+      - run: |
+          docker run -d --name smoke -p 127.0.0.1:8080:8080 scenario-lab
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/health
+          docker stop smoke
+      - run: javac --release 17 Replay.java && java Replay --check
